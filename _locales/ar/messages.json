@@ -1,0 +1,52 @@
+{
+    "appName": {
+        "message": "Auto Form Saver"
+    },
+    "appDesc": {
+        "message": "يحفظ بيانات النموذج تلقائيًا ويستعيدها لمنع فقدان البيانات."
+    },
+    "enableForSite": {
+        "message": "تفعيل لهذا الموقع"
+    },
+    "clearData": {
+        "message": "مسح البيانات المحفوظة"
+    },
+    "statusActive": {
+        "message": "نشط"
+    },
+    "statusDisabled": {
+        "message": "معطل"
+    },
+    "confirmClear": {
+        "message": "هل تريد مسح جميع البيانات المحفوظة لـ $HOSTNAME$؟",
+        "placeholders": {
+            "hostname": {
+                "content": "$1"
+            }
+        }
+    },
+    "dataCleared": {
+        "message": "تم مسح البيانات بنجاح!"
+    },
+    "noData": {
+        "message": "لا توجد بيانات محفوظة."
+    },
+    "refreshPage": {
+        "message": "قم بتحديث الصفحة لتطبيق التغييرات"
+    },
+    "toastTitle": {
+        "message": "Auto Form Saver"
+    },
+    "toastRestored": {
+        "message": "تم استعادة البيانات"
+    },
+    "toastCleared": {
+        "message": "تم مسح جميع البيانات"
+    },
+    "toastFieldCleared": {
+        "message": "تم مسح الحقل"
+    },
+    "contextMenuClear": {
+        "message": "مسح القيمة المحفوظة"
+    }
+}

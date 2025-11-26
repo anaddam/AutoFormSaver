@@ -1,0 +1,67 @@
+{
+    "appName": {
+        "message": "Auto Form Saver",
+        "description": "The name of the extension"
+    },
+    "appDesc": {
+        "message": "Automatically saves form data and restores it to prevent data loss.",
+        "description": "The description of the extension"
+    },
+    "enableForSite": {
+        "message": "Enable for this site",
+        "description": "Label for the toggle switch in popup"
+    },
+    "clearData": {
+        "message": "Clear Saved Data",
+        "description": "Button text to clear data"
+    },
+    "statusActive": {
+        "message": "Active",
+        "description": "Status text when enabled"
+    },
+    "statusDisabled": {
+        "message": "Disabled",
+        "description": "Status text when disabled"
+    },
+    "confirmClear": {
+        "message": "Clear all saved form data for $HOSTNAME$?",
+        "description": "Confirmation dialog text",
+        "placeholders": {
+            "hostname": {
+                "content": "$1"
+            }
+        }
+    },
+    "dataCleared": {
+        "message": "Data cleared successfully!",
+        "description": "Success message after clearing"
+    },
+    "noData": {
+        "message": "No saved data found.",
+        "description": "Message when no data to clear"
+    },
+    "refreshPage": {
+        "message": "Refresh page to apply changes",
+        "description": "Message to refresh page"
+    },
+    "toastTitle": {
+        "message": "Auto Form Saver",
+        "description": "Title of the toast notification"
+    },
+    "toastRestored": {
+        "message": "Form Data Restored",
+        "description": "Message when data is restored"
+    },
+    "toastCleared": {
+        "message": "All Saved Data Cleared",
+        "description": "Message when all data is cleared"
+    },
+    "toastFieldCleared": {
+        "message": "Field Cleared",
+        "description": "Message when a single field is cleared"
+    },
+    "contextMenuClear": {
+        "message": "Clear Saved Value",
+        "description": "Context menu item title"
+    }
+}

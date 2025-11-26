@@ -1,0 +1,52 @@
+{
+    "appName": {
+        "message": "Auto Form Saver"
+    },
+    "appDesc": {
+        "message": "Sauvegarde automatiquement les données de formulaire et les restaure pour éviter toute perte."
+    },
+    "enableForSite": {
+        "message": "Activer pour ce site"
+    },
+    "clearData": {
+        "message": "Effacer les données"
+    },
+    "statusActive": {
+        "message": "Actif"
+    },
+    "statusDisabled": {
+        "message": "Désactivé"
+    },
+    "confirmClear": {
+        "message": "Effacer toutes les données pour $HOSTNAME$ ?",
+        "placeholders": {
+            "hostname": {
+                "content": "$1"
+            }
+        }
+    },
+    "dataCleared": {
+        "message": "Données effacées avec succès !"
+    },
+    "noData": {
+        "message": "Aucune donnée trouvée."
+    },
+    "refreshPage": {
+        "message": "Actualisez la page pour appliquer."
+    },
+    "toastTitle": {
+        "message": "Auto Form Saver"
+    },
+    "toastRestored": {
+        "message": "Données restaurées"
+    },
+    "toastCleared": {
+        "message": "Toutes les données effacées"
+    },
+    "toastFieldCleared": {
+        "message": "Champ effacé"
+    },
+    "contextMenuClear": {
+        "message": "Effacer la valeur sauvegardée"
+    }
+}

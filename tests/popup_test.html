@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Popup Logic Test</title>
+    <link rel="stylesheet" href="../popup/popup.css">
+</head>
+
+<body>
+    <!-- Copy of popup.html structure -->
+    <div class="container">
+        <header>
+            <h1>Auto Form Saver</h1>
+            <p id="hostname">Loading...</p>
+        </header>
+
+        <div class="content">
+            <div class="setting-row">
+                <label for="toggle-enable">Enable for this site</label>
+                <label class="switch">
+                    <input type="checkbox" id="toggle-enable">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+            <p id="status-text" class="status">Checking status...</p>
+
+            <button id="btn-clear" class="btn-danger">Clear Saved Data</button>
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="mock_api.js"></script>
+    <script src="../popup/popup.js"></script>
+</body>
+
+</html>

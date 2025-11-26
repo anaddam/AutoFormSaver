@@ -1,0 +1,14 @@
+# Build and test files
+node_modules/
+.DS_Store
+
+# Release artifacts (keep source, ignore built packages)
+release/*.zip
+
+# IDE files
+.vscode/
+.idea/
+
+# System files
+*.log
+Thumbs.db

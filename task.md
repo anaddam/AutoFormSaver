@@ -1,0 +1,84 @@
+# Auto Form Saver - Task List
+
+- [x] Project Initialization
+    - [x] Create project directory structure
+    - [x] Create `manifest.json`
+- [x] Popup Implementation
+    - [x] Create `popup/popup.html`
+    - [x] Create `popup/popup.css`
+    - [x] Create `popup/popup.js` (logic for toggle and clear)
+- [x] Background Script Implementation
+    - [x] Create `scripts/background.js`
+- [x] Content Script Implementation
+    - [x] Create `scripts/content.js`
+        - [x] Field detection (initial + MutationObserver)
+        - [x] Data saving (debounced, storage structure)
+        - [x] Data restoration
+        - [x] Security checks (passwords, autocomplete=off)
+- [x] Verification & Documentation
+    - [x] Create Test Harness (`tests/manual_test.html`, `tests/mock_api.js`)
+    - [x] Run Browser Verification
+    - [x] Review code against requirements
+    - [x] Create `README.md` with installation and usage instructions
+- [x] Security & Robustness Improvements
+    - [x] Remove unused `scripting` permission from `manifest.json`
+    - [x] Add support for `contenteditable` fields in `content.js`
+    - [x] Add storage error handling (QuotaExceeded) in `content.js`
+    - [x] Improve `getElementKey` robustness (if possible)
+- [x] Popup & Settings Verification
+    - [x] Create `tests/popup_test.html` (Mock Popup environment)
+    - [x] Update `tests/manual_test.html` to simulate Popup messages
+    - [x] Run Browser Test: Enable/Disable logic
+    - [x] Run Browser Test: Clear Data logic
+- [x] End-to-End Simulation
+    - [x] Create `tests/simulation_test.html` (Realistic site + fake toolbar)
+    - [x] Run Full User Flow Verification
+- [x] UX Enhancements
+    - [x] **Visual Feedback**: Add "Saved" indicator (icon/border) to inputs.
+    - [x] **Context Menu**: Add "Clear Saved Value" context menu item.
+    - [x] **Toast Notification**: Show "Data Restored" toast on page load.
+    - [x] Verify Enhancements (Browser Test)
+- [x] Store Release Preparation
+    - [x] Create `PRIVACY.md` (Privacy Policy).
+    - [x] Generate Store Promotional Images (Marquee, Screenshot).
+    - [x] Create `release/` directory and package `.zip` file.
+    - [x] Update `README.md` with publishing instructions.
+- [x] Final Verification
+    - [x] Verify Zip Package Contents.
+    - [x] Run Gold Master Regression Test.
+- [x] Notification Redesign
+    - [x] Design new toast UI (Icon, Brand Colors, Animation).
+    - [x] Update `content.js` with new styles and HTML.
+    - [x] Verify new design.
+- [x] Internationalization (i18n)
+    - [x] Create `_locales/en/messages.json`.
+    - [x] Create `_locales/fr/messages.json`.
+    - [x] Create `_locales/es/messages.json`.
+    - [x] Create `_locales/ar/messages.json` (Arabic support).
+    - [x] Update `manifest.json` with `default_locale`.
+    - [x] Update `popup.html` with `__MSG_...__` and RTL support.
+    - [x] Update `popup.js` to use `chrome.i18n.getMessage`.
+    - [x] Update `content.js` to use `chrome.i18n.getMessage`.
+    - [x] Update `background.js` to use `chrome.i18n.getMessage`.
+    - [x] Verify Arabic Support (RTL & Text).
+- [x] Final Packaging
+    - [x] Create zip with `_locales`.
+    - [x] Verify instructions.
+- [x] Fix Store Icon
+    - [x] Check dimensions.
+    - [x] Resize if necessary.
+- [x] Generate Store Screenshots
+    - [x] Capture 1280x800 screenshot of simulation.
+    - [x] Verify format (PNG 24-bit).
+    - [x] Create `screenshot_staging.html` (Clean, centered, aesthetic).
+    - [x] Capture Screenshot 1: Form Filling (Action).
+    - [x] Capture Screenshot 2: Data Restored (Toast).
+    - [x] Capture Screenshot 3: Popup UI (Overlay).
+    - [x] Force resize all to 1280x800.
+- [x] Fix Screenshot Dimensions
+    - [x] Check actual dimensions.
+    - [x] Resize to exactly 1280x800.
+- [x] Generate Localized Screenshots (French)
+    - [x] Update staging to support French.
+    - [x] Capture 3 screenshots in French.
+    - [x] Resize to 1280x800.

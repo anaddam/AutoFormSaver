@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Realistic User Flow Simulation</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: #f0f2f5;
+        }
+
+        /* Fake Browser Toolbar */
+        #browser-toolbar {
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        #url-bar {
+            background: #222;
+            color: #ddd;
+            padding: 5px 15px;
+            border-radius: 20px;
+            width: 60%;
+            font-size: 14px;
+        }
+
+        #ext-icon {
+            width: 24px;
+            height: 24px;
+            background-color: #2196F3;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        #ext-icon:hover {
+            opacity: 0.8;
+        }
+
+        /* Fake Popup */
+        #fake-popup {
+            position: absolute;
+            top: 50px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border: 1px solid #ccc;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+        }
+
+        /* Website Content */
+        #website-content {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #1a1a1a;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        button.submit {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button.submit:hover {
+            background: #45a049;
+        }
+    </style>
+    <link rel="stylesheet" href="../popup/popup.css"> <!-- Load popup styles for the fake popup -->
+</head>
+
+<body>
+
+    <!-- Fake Toolbar -->
+    <div id="browser-toolbar">
+        <div>Chrome Simulation</div>
+        <div id="url-bar">https://example.com/contact-us</div>
+        <div id="ext-icon" title="Auto Form Saver"></div>
+    </div>
+
+    <!-- Fake Popup Container -->
+    <div id="fake-popup">
+        <!-- Popup HTML content will be injected here or just hardcoded -->
+        <div class="container">
+            <header>
+                <h1>Auto Form Saver</h1>
+                <p id="hostname">example.com</p>
+            </header>
+
+            <div class="content">
+                <div class="setting-row">
+                    <label for="toggle-enable">Enable for this site</label>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-enable">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <p id="status-text" class="status">Checking status...</p>
+
+                <button id="btn-clear" class="btn-danger">Clear Saved Data</button>
+                <div id="message" class="message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real Website Content -->
+    <div id="website-content">
+        <h1>Contact Us</h1>
+        <p>Please fill out the form below. We will get back to you shortly.</p>
+
+        <div class="form-group">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="John Doe">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com">
+        </div>
+
+        <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message-box" name="message" placeholder="Type your message here..."></textarea>
+        </div>
+
+        <button class="submit">Send Message</button>
+    </div>
+
+    <script src="mock_api.js"></script>
+    <script src="../scripts/content.js"></script>
+    <!-- We need to load popup.js but it expects to run on DOMContentLoaded. 
+       We'll load it but we need to make sure it attaches to the elements in #fake-popup.
+       Since they are in the main DOM, it should work fine. -->
+    <script src="../popup/popup.js"></script>
+
+    <script>
+        // Toggle Popup visibility
+        const icon = document.getElementById('ext-icon');
+        const popup = document.getElementById('fake-popup');
+
+        icon.addEventListener('click', () => {
+            popup.style.display = popup.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Mock window.location.hostname for the popup to pick up "example.com"?
+        // Actually, mock_api.js uses window.location.hostname which is empty for file:// or "localhost".
+        // We can override the hostname display in popup.js or just let it be.
+        // For the simulation visual, we hardcoded "example.com" in the HTML above,
+        // but popup.js might overwrite it.
+    </script>
+</body>
+
+</html>

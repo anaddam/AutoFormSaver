@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Auto Form Saver Test</title>
+</head>
+
+<body>
+    <h1>Test Page</h1>
+    <form id="test-form">
+        <label>Name: <input type="text" id="name" name="name"></label><br>
+        <label>Email: <input type="email" id="email" name="email"></label><br>
+        <label>Message: <textarea id="message" name="message"></textarea></label><br>
+        <label>Password (Should not save): <input type="password" id="password" name="password"></label><br>
+        <label>Ignored (autocomplete=off): <input type="text" id="ignored" name="ignored"
+                autocomplete="off"></label><br>
+        <label>Content Editable: <div id="editable" contenteditable="true"
+                style="border: 1px solid #ccc; padding: 5px; min-height: 20px;"></div></label>
+    </form>
+
+    <div id="dynamic-container"></div>
+    <button id="add-field">Add Dynamic Field</button>
+
+    <hr>
+    <h3>Popup Simulation</h3>
+    <button id="sim-disable">Simulate: Disable for Site</button>
+    <button id="sim-enable">Simulate: Enable for Site</button>
+    <button id="sim-clear">Simulate: Clear Data</button>
+
+    <script src="mock_api.js"></script>
+    <script src="../scripts/content.js"></script>
+
+    <script>
+        document.getElementById('add-field').addEventListener('click', () => {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.id = 'dynamic-input';
+            input.placeholder = 'Dynamic Field';
+            document.getElementById('dynamic-container').appendChild(input);
+        });
+
+        // Simulation helpers
+        document.getElementById('sim-disable').addEventListener('click', () => {
+            // 1. Update storage
+            const hostname = window.location.hostname;
+            const settingsKey = `afs_disabled_${hostname}`;
+            chrome.storage.local.set({ [settingsKey]: true });
+            // 2. Send message
+            window.dispatchMockMessage({ action: 'toggleState', isEnabled: false });
+        });
+
+        document.getElementById('sim-enable').addEventListener('click', () => {
+            const hostname = window.location.hostname;
+            const settingsKey = `afs_disabled_${hostname}`;
+            chrome.storage.local.remove(settingsKey);
+            window.dispatchMockMessage({ action: 'toggleState', isEnabled: true });
+        });
+
+        document.getElementById('sim-clear').addEventListener('click', () => {
+            window.dispatchMockMessage({ action: 'clearData' });
+        });
+
+        // Simulate Context Menu Clear
+        // We need to simulate right-click first to set 'lastRightClickedElement'
+        // Then trigger the background script message
+        function simulateContextMenuClear(elementId) {
+            const element = document.getElementById(elementId);
+            element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }));
+
+            // Simulate background script sending message back
+            window.dispatchMockMessage({ action: 'clearFocusedField' });
+        }
+    </script>
+</body>
+
+</html>

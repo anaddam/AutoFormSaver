@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Modern Web</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 480px;
+        }
+
+        h1 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 24px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #666;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        /* Simulation of "Saved" state */
+        .saved input,
+        .saved textarea {
+            border-color: #4CAF50;
+            background-color: #f9fff9;
+        }
+
+        button.submit {
+            width: 100%;
+            padding: 14px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Toast Simulation */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: white;
+            color: #333;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid #4CAF50;
+            font-family: inherit;
+            max-width: 320px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #4CAF50;
+        }
+
+        .toast-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1a1a1a;
+            margin-bottom: 2px;
+        }
+
+        .toast-message {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Popup Simulation */
+        .popup-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: none;
+            z-index: 100;
+        }
+
+        .popup-overlay.show {
+            display: block;
+        }
+
+        .popup-header {
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .popup-header h2 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .popup-status {
+            font-size: 12px;
+            color: #4CAF50;
+            font-weight: 600;
+            background: #e8f5e9;
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+
+        .popup-body {
+            padding: 16px;
+        }
+
+        .popup-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .popup-btn {
+            width: 100%;
+            padding: 10px;
+            background: #fff0f0;
+            color: #d32f2f;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #4CAF50;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(16px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Get in Touch</h1>
+        <div class="form-group" id="group-name">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Sarah Smith">
+        </div>
+        <div class="form-group" id="group-email">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="sarah@example.com">
+        </div>
+        <div class="form-group" id="group-message">
+            <label>Message</label>
+            <textarea id="message" rows="4" placeholder="Type your message here..."></textarea>
+        </div>
+        <button class="submit">Send Message</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+            </svg>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title">Auto Form Saver</div>
+            <div class="toast-message">Form Data Restored</div>
+        </div>
+    </div>
+
+    <!-- Popup Overlay -->
+    <div class="popup-overlay" id="popup">
+        <div class="popup-header">
+            <h2>Auto Form Saver</h2>
+            <div class="popup-status">Active</div>
+        </div>
+        <div class="popup-body">
+            <div style="font-size: 12px; color: #666; margin-bottom: 12px;">example.com</div>
+            <div class="popup-row">
+                <span style="font-size: 13px; font-weight: 500;">Enable for this site</span>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <button class="popup-btn">Clear Saved Data</button>
+        </div>
+    </div>
+
+    <script>
+        // Helper to simulate states
+        function setLanguage(lang) {
+            if (lang === 'fr') {
+                document.querySelector('h1').textContent = 'Contactez-nous';
+                document.querySelector('#group-name label').textContent = 'Nom complet';
+                document.querySelector('#name').placeholder = 'ex. Jean Dupont';
+                document.querySelector('#group-email label').textContent = 'Adresse e-mail';
+                document.querySelector('#email').placeholder = 'jean@exemple.com';
+                document.querySelector('#group-message label').textContent = 'Message';
+                document.querySelector('#message').placeholder = 'Tapez votre message ici...';
+                document.querySelector('.submit').textContent = 'Envoyer le message';
+
+                // Toast
+                document.querySelector('.toast-title').textContent = 'Auto Form Saver';
+                document.querySelector('.toast-message').textContent = 'Données du formulaire restaurées';
+
+                // Popup
+                document.querySelector('.popup-header h2').textContent = 'Auto Form Saver';
+                document.querySelector('.popup-status').textContent = 'Actif';
+                document.querySelector('.popup-row span').textContent = 'Activer pour ce site';
+                document.querySelector('.popup-btn').textContent = 'Effacer les données';
+            }
+        }
+
+        function setMode(mode) {
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const msg = document.getElementById('message');
+            const toast = document.getElementById('toast');
+            const popup = document.getElementById('popup');
+            const groups = document.querySelectorAll('.form-group');
+
+            // Reset
+            name.value = '';
+            email.value = '';
+            msg.value = '';
+            toast.classList.remove('show');
+            popup.classList.remove('show');
+            groups.forEach(g => g.classList.remove('saved'));
+
+            if (mode === 'typing') {
+                name.value = 'Sarah Smith';
+                email.value = 'sarah@example.com';
+                msg.value = 'Hi, I really love this extension! It saved my work twice already.';
+
+                // French overrides if needed
+                if (document.querySelector('h1').textContent === 'Contactez-nous') {
+                    name.value = 'Jean Dupont';
+                    email.value = 'jean@exemple.com';
+                    msg.value = 'Bonjour, j\'adore cette extension ! Elle a déjà sauvé mon travail deux fois.';
+                }
+
+                // Simulate saved state on name and email
+                document.getElementById('group-name').classList.add('saved');
+                document.getElementById('group-email').classList.add('saved');
+                name.focus();
+            } else if (mode === 'restored') {
+                name.value = 'Sarah Smith';
+                email.value = 'sarah@example.com';
+                msg.value = 'Hi, I really love this extension! It saved my work twice already.';
+
+                if (document.querySelector('h1').textContent === 'Contactez-nous') {
+                    name.value = 'Jean Dupont';
+                    email.value = 'jean@exemple.com';
+                    msg.value = 'Bonjour, j\'adore cette extension ! Elle a déjà sauvé mon travail deux fois.';
+                }
+
+                toast.classList.add('show');
+            } else if (mode === 'popup') {
+                name.value = 'Sarah Smith';
+                email.value = 'sarah@example.com';
+
+                if (document.querySelector('h1').textContent === 'Contactez-nous') {
+                    name.value = 'Jean Dupont';
+                    email.value = 'jean@exemple.com';
+                }
+
+                popup.classList.add('show');
+            }
+        }
+
+        // Default to typing
+        // setMode('typing');
+    </script>
+</body>
+
+</html>

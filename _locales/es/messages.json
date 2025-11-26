@@ -1,0 +1,52 @@
+{
+    "appName": {
+        "message": "Auto Form Saver"
+    },
+    "appDesc": {
+        "message": "Guarda automáticamente los datos del formulario y los restaura para evitar la pérdida de datos."
+    },
+    "enableForSite": {
+        "message": "Habilitar para este sitio"
+    },
+    "clearData": {
+        "message": "Borrar datos guardados"
+    },
+    "statusActive": {
+        "message": "Activo"
+    },
+    "statusDisabled": {
+        "message": "Desactivado"
+    },
+    "confirmClear": {
+        "message": "¿Borrar todos los datos de $HOSTNAME$?",
+        "placeholders": {
+            "hostname": {
+                "content": "$1"
+            }
+        }
+    },
+    "dataCleared": {
+        "message": "¡Datos borrados con éxito!"
+    },
+    "noData": {
+        "message": "No se encontraron datos."
+    },
+    "refreshPage": {
+        "message": "Actualiza la página para aplicar."
+    },
+    "toastTitle": {
+        "message": "Auto Form Saver"
+    },
+    "toastRestored": {
+        "message": "Datos restaurados"
+    },
+    "toastCleared": {
+        "message": "Todos los datos borrados"
+    },
+    "toastFieldCleared": {
+        "message": "Campo borrado"
+    },
+    "contextMenuClear": {
+        "message": "Borrar valor guardado"
+    }
+}
